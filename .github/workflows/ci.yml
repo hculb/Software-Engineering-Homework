@@ -28,5 +28,14 @@ jobs:
       - name: Build application
         run: python -m py_compile calculator.py
 
+      - name: Debug calculator file
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "Calculator files:"
+          find . -name "calculator.py" -not -path "./.git/*"
+          echo "Contents of calculator.py:"
+          cat calculator.py
+
       - name: Run unit tests
         run: pytest -v
